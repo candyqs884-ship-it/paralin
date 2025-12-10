@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌟 ¡Para Mi Preciosa Kerlin - Un Viaje Jojo's Inolvidable! 🌟</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Oswald:wght@300;700&family=Orbitron:wght@400;700&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* ---------------------------------- */
+        /* ESTILOS GLOBALES Y VARIABLES Jojo */
+        /* ---------------------------------- */
+        :root {
+            --color-jojo-principal: #AA3A9C; /* Magenta Jojo */
+            --color-jojo-secundario: #FFD700; /* Dorado Jojo */
+            --color-texto-claro: #ECF0F1; 
+            --color-fondo-oscuro: #1F2E3A; 
+            --color-card-background: rgba(44, 62, 80, 0.95); /* Azul oscuro casi opaco */
+
+            --fuente-titulo: 'Orbitron', sans-serif; 
+            --fuente-subtitulo: 'Cinzel', serif;
+            --fuente-cuerpo: 'Oswald', sans-serif;
+            --fuente-cute: 'Caveat', cursive; /* Nueva fuente cute */
+        }
+
+        body {
+            font-family: var(--fuente-cuerpo);
+            color: var(--color-texto-claro);
+            margin: 0;
+            padding: 0;
+            background-color: var(--color-fondo-oscuro);
+            line-height: 1.6;
+            overflow-x: hidden; 
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* ---------------------------------- */
+        /* ESTILOS DE SECCIÓN DINÁMICA (NUEVO) */
+        /* ---------------------------------- */
+        .section {
+            padding: 100px 0;
+            text-align: center;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Parallax suave */
+            position: relative;
+        }
+
+        /* Overlay para todas las secciones con fondo de imagen */
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            /* Oscurece el fondo para que el texto resalte. Se mantiene la transparencia en las secciones sin fondo */
+            background: rgba(31, 46, 58, 0.75); 
+            z-index: 1;
+        }
+
+        .section h2, .section p, .container, .flores-container, .galeria-grid, .video-container {
+            position: relative;
+            z-index: 2; /* Asegura que el contenido esté sobre el overlay */
+        }
+
+        /* ---------------------------------- */
+        /* FONDOS ESPECÍFICOS DE SECCIÓN */
+        /* ---------------------------------- */
+        
+        /* Fondo Principal (Hero) - Usando tus archivos locales */
+        .hero-section {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            /* SE MANTIENEN TUS RUTAS LOCALES */
+            background-image: url(773300.png); 
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            position: relative;
+            overflow: hidden; 
+        }
+        .hero-section::after {
+            /* SE MANTIENEN TUS RUTAS LOCALES */
+            background: url(774144.png); 
+            content: ""; 
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            animation: moveBackground 20s linear infinite;
+            z-index: 0;
+            opacity: 0.3;
+        }
+
+        /* Sección de Flores con imagen de fondo Jojo (Ejemplo) */
+        .section-flores {
+            /* REEMPLAZA ESTA URL con una imagen Jojo/Flores de alta resolución */
+            background-image: url('774144.png'); 
+        }
+        
+        /* Sección de Música con imagen de fondo (Ejemplo) */
+        .section-musica {
+            /* REEMPLAZA ESTA URL con una imagen Jojo/Música de alta resolución */
+            background-image: url('ofodf.jpg'); 
+        }
+        
+        /* La sección de Galería de fotos con imagen de findo (Ejemplo)*/
+        .section-galeria {
+            /* REEMPLAZA ESTA URL con una imagen Jojo/Música de alta resolución */
+             background-image: url(ofodf.jpg);
+
+             }
+        .section-galeria::before {
+             background: none;
+        }
+        
+        /* ---------------------------------- */
+        /* ESTILOS CUTE (FUENTE CAVEAT) (NUEVO) */
+        /* ---------------------------------- */
+        .flor-card p {
+            font-family: var(--fuente-cute);
+            font-size: 1.8em; /* Aumentamos el tamaño para la fuente cursiva */
+            line-height: 1.3;
+            color: #F8C471; /* Color dorado más cálido y cute */
+        }
+
+        .foto-info p {
+            font-family: var(--fuente-cute);
+            font-size: 1.5em; /* Aumentamos el tamaño */
+            line-height: 1.3;
+            color: #F8C471; 
+            transition: color 0.3s ease;
+        }
+        .foto-card:hover .foto-info p {
+             color: var(--color-texto-claro); /* Se vuelve blanco al pasar el ratón */
+        }
+
+        /* ---------------------------------- */
+        /* ESTILOS DE CARD Y TÍTULOS */
+        /* ---------------------------------- */
+        .flor-card {
+            max-width: 350px;
+            background: var(--color-card-background);
+            padding: 25px;
+            border-radius: 18px; /* Bordes más redondeados y cute */
+            border: 2px solid var(--color-jojo-principal);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.8);
+            transition: all 0.4s ease;
+            text-align: left;
+            animation: slideInUp 0.8s ease-out forwards;
+            opacity: 0; 
+        }
+        .foto-card {
+            background: var(--color-card-background);
+            border-radius: 18px; /* Bordes más redondeados y cute */
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+            text-align: left;
+            border: 4px solid var(--color-jojo-secundario);
+            animation: fadeIn 1s ease-out forwards;
+            opacity: 0;
+        }
+        
+        /* Resto de estilos para títulos, animaciones y responsive (sin cambios funcionales) */
+        
+        @keyframes moveBackground { from { background-position: 0 0; } to { background-position: 100% 100%; } }
+        @keyframes fadeInScale { from { opacity: 0; transform: scale(0.8) translateY(20px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+        @keyframes slideInUp { from { opacity: 0; transform: translateY(50px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .hero-content { position: relative; z-index: 2; padding: 20px; animation: fadeInScale 1.5s ease-out forwards; }
+        .hero-content h1 { font-family: var(--fuente-titulo); font-size: 5em; color: var(--color-jojo-secundario); text-shadow: 4px 4px var(--color-jojo-principal), 6px 6px rgba(0,0,0,0.7); margin-bottom: 10px; letter-spacing: 5px; line-height: 1.1; }
+        .hero-content p { font-family: var(--fuente-subtitulo); font-size: 1.8em; margin-top: 0; letter-spacing: 2px; background-color: rgba(170, 58, 156, 0.85); padding: 15px 30px; border-radius: 8px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4); }
+        .section h2 { font-family: var(--fuente-subtitulo); font-size: 3.5em; color: var(--color-jojo-principal); margin-bottom: 60px; text-shadow: 2px 2px var(--color-fondo-oscuro); position: relative; display: inline-block; padding-bottom: 10px; }
+        .section h2::after { content: ''; position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: 80px; height: 4px; background-color: var(--color-jojo-secundario); border-radius: 2px; }
+        .flores-container { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; }
+        .flor-card:nth-child(1) { animation-delay: 0.2s; }
+        .flor-card:nth-child(2) { animation-delay: 0.4s; }
+        .flor-card:hover { transform: translateY(-10px) scale(1.02); box-shadow: 0 10px 25px rgba(170, 58, 156, 0.5); }
+        .flor-card h3 { font-family: var(--fuente-subtitulo); color: var(--color-jojo-secundario); font-size: 2em; margin-top: 0; margin-bottom: 10px; }
+        .galeria-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 35px; max-width: 1200px; margin: 0 auto; }
+        .foto-card:nth-child(1) { animation-delay: 0.3s; }
+        .foto-card:nth-child(2) { animation-delay: 0.5s; }
+        .foto-card:nth-child(3) { animation-delay: 0.7s; }
+        .foto-card:nth-child(4) { animation-delay: 0.9s; }
+        .foto-card:hover { transform: translateY(-15px); box-shadow: 0 18px 35px rgba(255, 215, 0, 0.4); }
+        .foto-card img { width: 100%; height: 320px; object-fit: cover; display: block; filter: grayscale(0.2); transition: filter 0.4s ease; }
+        .foto-card:hover img { filter: grayscale(0); }
+        .foto-info { padding: 20px; }
+        .foto-info h3 { font-family: var(--fuente-subtitulo); color: var(--color-jojo-secundario); margin-top: 0; font-size: 1.7em; margin-bottom: 10px; }
+        .video-container { display: flex; justify-content: center; margin-top: 50px; padding: 0 20px; }
+        .video-responsive { overflow: hidden; padding-bottom: 56.25%; position: relative; height: 0; width: 100%; max-width: 850px; border: 6px solid var(--color-jojo-principal); border-radius: 15px; box-shadow: 0 10px 20px rgba(0, 0, 0, 0.7); }
+        .video-responsive iframe { left: 0; top: 0; height: 100%; width: 100%; position: absolute; }
+        footer { background-color: var(--color-fondo-oscuro); color: #7F8C8D; text-align: center; padding: 30px; font-size: 1em; border-top: 1px solid rgba(255, 215, 0, 0.1); }
+        
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 3em; letter-spacing: 3px; }
+            .hero-content p { font-size: 1.2em; padding: 10px 20px; }
+            .section h2 { font-size: 2.5em; margin-bottom: 40px; }
+            .flores-container, .galeria-grid { flex-direction: column; gap: 30px; }
+            .flor-card, .foto-card { max-width: 90%; margin: 0 auto; }
+            .section { padding: 60px 0; }
+            .flor-card p { font-size: 1.5em; }
+            .foto-info p { font-size: 1.3em; }
+        }
+        @media (max-width: 480px) {
+            .hero-content h1 { font-size: 2.2em; }
+            .hero-content p { font-size: 1em; }
+            .section h2 { font-size: 2em; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero-section">
+        <div class="hero-content">
+            <h1>✨ ¡Mi Kerlin Preciosa: Tu Propia Aventura Jojo's! ✨</h1>
+            <p>"Eres el 'Golden Wind' que ilumina mi mundo. ¡Feliz Sorpresa!"</p>
+        </div>
+    </header>
+
+    <section class="section section-flores">
+        <div class="container">
+            <h2>Un Jardín Secreto Solo Para Ti</h2>
+            <div class="flores-container">
+                <div class="flor-card">
+                    <h3>Lirios (Lilies) 🌸</h3>
+                    <p>Con su elegancia y pureza, los lirios son como tú: radiante, sofisticada y con un espíritu inquebrantable. Que siempre florezcan en tu camino.</p>
+                </div>
+                <div class="flor-card">
+                    <h3>Tulipanes (Tulips) 🌷</h3>
+                    <p>Estos vibrantes mensajeros de amor verdadero y alegría representan cada momento que compartimos. Tu felicidad es mi color favorito, Kerlin.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-galeria">
+        <div class="container">
+            <h2>Capturando Tu Encanto: Momentos Inolvidables</h2>
+            <div class="galeria-grid">
+                
+                <div class="foto-card">
+                    <img src="foto 3.jpeg" alt="Kerlin Momento 1">
+                    <div class="foto-info">
+                        <h3>Te aprecio</h3>
+                        <p>Sabes que te quiero y te aprecio muchísimo. Aunque a veces parezca que no me quieres, sé que en el fondo tienes un corazón hermoso. Que nada ni nadie te haga dudar de eso.!</p>
+                    </div>
+                </div>
+
+                <div class="foto-card">
+                    <img src="foto 2.jpeg" alt="Kerlin Momento 2">
+                    <div class="foto-info">
+                        <h3>Eres la mejor no lo dudes</h3>
+                        <p>Quiero que sepas lo mucho que admiro tu esfuerzo y dedicación. A pesar de lo cansada que estés, sigues adelante con una fuerza increíble. Sé que no siempre es fácil y que muchas veces quisieras rendirte, pero aun así das lo mejor de ti, y eso me inspira muchísimo. .</p>
+                    </div>
+                </div>
+                
+                <div class="foto-card">
+                    <img src="coversa.png" alt="Kerlin Momento 3">
+                    <div class="foto-info">
+                        <h3>Ten piedad de mi</h3>
+                        <p>No quiero que nuestra amistad termine nunca; deseo que sea para toda la vida, que sigamos juntas hasta ancianas, compartiendo momentos, risas y apoyándonos en todo. Estoy aquí para ti en lo que sea, para las buenas y para las malas, sin importar el tiempo ni las circunstancias..</p>
+                    </div>
+                </div>
+
+                <div class="foto-card">
+                    <img src="foto 4.jpeg" alt="Kerlin Momento 4">
+                    <div class="foto-info">
+                        <h3>Tu dedicación</h3>
+                        <p>A pesar de todo lo que enfrentas y lo cansada que estés, siempre encuentras un espacio para dedicarme un poco de tu tiempo, y eso lo valoro muchísimo. Sabes que me encanta molestarte y sacarte una sonrisa (o hacerte enojar un poquito), porque así nuestra amistad se vuelve única y divertida.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-musica">
+        <div class="container">
+            <h2>🎶 Para cerrar: una canción de Wave to Earth 🎶</h2>
+            <p>Sube el volumen y deja que la hermosa canción "Bad" de Wave to Earth nos transporte.</p>
+
+            <div class="video-container">
+                <div class="video-responsive">
+                    <iframe 
+                        src="https://www.youtube.com/embed/6Q5xqNkCk7w?enablejsapi=1&origin=http://example.com&rel=0" 
+                        title="YouTube video player (Wave to Earth - Bad)" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+            <p style="margin-top: 30px; font-size: 0.9em; color: #BBB;">(Si el video no se reproduce automáticamente, por favor, haz clic en el botón de Play.)</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>Hecho con la pasión de un Stand y todo mi amor para mi increíble Kerlin. &copy; 2025</p>
+        </div>
+    </footer>
+
+</body>
+</html>
